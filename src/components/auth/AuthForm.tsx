@@ -134,6 +134,20 @@ export function AuthForm() {
         </button>
       </form>
 
+      <p className="mt-5 text-center text-sm">
+        {mode === "login" ? "First time here? " : "Already have an account? "}
+        <button
+          type="button"
+          className="font-semibold text-teal underline"
+          onClick={() => {
+            setMode(mode === "login" ? "signup" : "login");
+            setError("");
+          }}
+        >
+          {mode === "login" ? "Create an account" : "Log in"}
+        </button>
+      </p>
+
       <p className="mt-5 text-xs opacity-60">
         Demo accounts: they are stored in this browser only and are not a secure
         login yet. Do not reuse a real password.

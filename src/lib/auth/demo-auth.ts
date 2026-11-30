@@ -113,7 +113,9 @@ export async function logIn(input: {
 }): Promise<User> {
   const user = loadUsers().find((u) => u.email === normalise(input.email));
   // Same message for an unknown email and a wrong password.
-  const wrong = new AuthError("Email or password is incorrect.");
+  const wrong = new AuthError(
+    "Email or password is incorrect. Accounts exist only in the browser where they were created; if this is your first time here, create an account.",
+  );
   if (!user) throw wrong;
   if ((await hashPassword(input.password, user.salt)) !== user.hash)
     throw wrong;
