@@ -31,7 +31,7 @@ export default function Home() {
             <p className="text-sm uppercase tracking-[0.3em] text-teal">
               Welcome!
             </p>
-            <h1 className="mt-6 text-5xl leading-tight md:text-6xl">
+            <h1 className="mt-6 text-4xl leading-tight sm:text-5xl md:text-6xl">
               Your space for guided Self-Discovery and Personal Growth.
             </h1>
             <p className="mt-6 max-w-sm text-lg">

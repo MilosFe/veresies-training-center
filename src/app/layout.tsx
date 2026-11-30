@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-full flex-col">
-        <p className="bg-teal-deep px-4 py-1.5 text-center text-xs text-cream">
+        <p className="bg-teal-deep px-4 py-1.5 text-center text-[0.7rem] leading-snug text-cream sm:text-xs">
           Demo preview. Not the live site: nothing is charged and data stays in
           this browser.
         </p>

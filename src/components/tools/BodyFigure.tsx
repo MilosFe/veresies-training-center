@@ -22,7 +22,7 @@ export function BodyFigure({
     <div
       role="group"
       aria-label="Body figure: choose where you notice something"
-      className="relative mx-auto w-full max-w-48"
+      className="relative mx-auto w-full max-w-60 sm:max-w-48"
     >
       <Image
         src="/images/stress-reset/body-figure.png"

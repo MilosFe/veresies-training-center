@@ -53,7 +53,7 @@ async function StepContent({
       <p className="mt-4 text-xs uppercase tracking-widest text-teal">
         Activity {step.number}
       </p>
-      <h1 className="text-5xl">{step.title}</h1>
+      <h1 className="text-4xl sm:text-5xl">{step.title}</h1>
       <p className="mt-2 text-lg">{step.tagline}</p>
 
       <div className="mt-10">

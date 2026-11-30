@@ -35,7 +35,7 @@ async function Training({ params }: { params: Promise<{ slug: string }> }) {
       <Link href="/trainings" className="text-sm text-teal underline">
         All trainings
       </Link>
-      <h1 className="mt-3 text-5xl">{training.title}</h1>
+      <h1 className="mt-3 text-4xl sm:text-5xl">{training.title}</h1>
 
       {!training.available ? (
         <p className="mt-6 rounded-2xl bg-sand p-5">

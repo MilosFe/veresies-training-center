@@ -36,7 +36,7 @@ export default async function AboutPage() {
           className="h-auto w-full"
         />
       </div>
-      <ul className="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      <ul className="mt-12 grid gap-8 grid-cols-2 md:grid-cols-4">
         {team.map((m) => (
           <li key={m.name} className="text-center">
             <Image
