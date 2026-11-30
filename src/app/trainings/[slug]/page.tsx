@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { TrainingPanel } from "@/components/training/TrainingPanel";
 import { getTraining, getTrainings } from "@/lib/content";
 
 export async function generateStaticParams() {
@@ -29,8 +30,6 @@ async function Training({ params }: { params: Promise<{ slug: string }> }) {
   const training = await getTraining(slug);
   if (!training) notFound();
 
-  const free = training.freeSteps ?? 0;
-
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <Link href="/trainings" className="text-sm text-teal underline">
@@ -51,39 +50,22 @@ async function Training({ params }: { params: Promise<{ slug: string }> }) {
           </p>
           <p className="mt-6 leading-relaxed">{training.intro}</p>
 
-          <ol className="mt-10 space-y-3">
-            {training.steps.map((step) => {
-              const open = step.number <= free;
-              const body = (
-                <>
-                  <p className="text-xs uppercase tracking-widest text-teal">
-                    Activity {step.number}
-                    {open ? " · Free" : " · Locked"}
-                  </p>
-                  <h2 className="mt-1 text-2xl">{step.title}</h2>
-                  <p className="mt-1 text-sm">
-                    {step.tagline} {step.summary}
-                  </p>
-                </>
-              );
-              return (
-                <li key={step.number}>
-                  {open ? (
-                    <Link
-                      href={`/trainings/${training.slug}/${step.number}`}
-                      className="block rounded-2xl border border-teal bg-white p-5 hover:bg-sand"
-                    >
-                      {body}
-                    </Link>
-                  ) : (
-                    <div className="rounded-2xl border border-line p-5 opacity-70">
-                      {body}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+          <TrainingPanel
+            slug={training.slug}
+            pace={{
+              freeSteps: training.freeSteps ?? 0,
+              unlockEveryDays: training.unlockEveryDays ?? 0,
+            }}
+            accessMonths={training.accessMonths ?? 0}
+            steps={training.steps.map(
+              ({ number, title, tagline, summary }) => ({
+                number,
+                title,
+                tagline,
+                summary,
+              }),
+            )}
+          />
         </>
       )}
     </div>

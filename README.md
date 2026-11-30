@@ -20,22 +20,23 @@ Then open http://localhost:3000.
 | `src/app/globals.css` | Design tokens (colours, fonts) taken from the Canva mockups |
 | `src/content/types.ts` | The generic content model: product, steps, blocks |
 | `src/content/catalog.ts` | The pyramid of trainings, focused programs, practice categories, team |
-| `src/content/stress-reset.ts` | Stress Reset. Activity 1 is fully converted; 2 to 15 are outlines |
+| `src/content/stress-reset.ts` | Stress Reset. Activity 1 is written by hand |
+| `src/content/stress-reset.generated.json` | Activities 2 to 15, generated from the source document |
+| `scripts/convert-stress-reset.py` | The converter that produces that file |
 | `src/lib/content.ts` | Data access. Pages read content only through these functions |
-| `src/lib/mock-user.ts` | Placeholder progress |
-| `src/lib/auth/demo-auth.ts` | Demo login: accounts and session in localStorage, passwords kept only as salted hashes |
-| `src/components/auth/` | Login form and the gate that asks logged-out users to log in |
 | `src/components/BlockView.tsx` | Renders one content block |
-| `src/components/tools/BodyScanTool.tsx` | The Body Scan form and history |
-| `src/lib/user-data/body-scans.ts` | Saved scans, kept in the browser's localStorage for now |
+| `src/components/tools/` | The seven interactive tools |
+| `src/components/training/` | Start, demo purchase, timed unlocking, progress |
+| `src/lib/auth/demo-auth.ts` | Demo login: accounts and session in localStorage, passwords kept only as salted hashes |
+| `src/lib/user-data/` | Everything a user saves, per account, in localStorage for now |
+| `docs/assumptions.md` | Choices made where the spec still has open questions |
 
 ## Not built yet
 
-- The other interactive tools (Body Map, Context Map, Root Map, List of Changes, Response Map) and real progress
-- A real backend behind `src/lib/content.ts` and `src/lib/user-data/`
-- A real, server-side login (the current one is a browser-only demo), purchase and timed unlocking
-- Activities 2 to 15 of Stress Reset as blocks
-- Translations, service worker, app icons, real images and videos
+- A real backend: database, server-side login, payments, admin screen
+- Focused Programs and Practices content, and the other 20 trainings
+- Real videos, audio and PDF worksheets
+- Translations, service worker, app icons, original image files
 
 ## If a page shows "Jest worker encountered ... child process exceptions"
 

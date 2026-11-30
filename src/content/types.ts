@@ -8,7 +8,8 @@ export type ToolId =
   | "context-map"
   | "root-map"
   | "list-of-changes"
-  | "response-map";
+  | "response-map"
+  | "response-map-reframe";
 
 export type Block =
   | { type: "video"; title: string; ready: boolean; transcript?: string }

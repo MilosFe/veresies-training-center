@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { BlockView } from "@/components/BlockView";
+import { StepGate } from "@/components/training/StepGate";
 import { getStep, getTrainings } from "@/lib/content";
 
 // Only steps whose content has been converted get a page.
@@ -55,10 +56,22 @@ async function StepContent({
       <h1 className="text-5xl">{step.title}</h1>
       <p className="mt-2 text-lg">{step.tagline}</p>
 
-      <div className="mt-10 space-y-8">
-        {step.blocks.map((block, i) => (
-          <BlockView key={i} block={block} />
-        ))}
+      <div className="mt-10">
+        <StepGate
+          slug={product.slug}
+          step={step.number}
+          total={product.steps.length}
+          pace={{
+            freeSteps: product.freeSteps ?? 0,
+            unlockEveryDays: product.unlockEveryDays ?? 0,
+          }}
+        >
+          <div className="space-y-8">
+            {step.blocks.map((block, i) => (
+              <BlockView key={i} block={block} />
+            ))}
+          </div>
+        </StepGate>
       </div>
     </article>
   );

@@ -1,22 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Block } from "@/content/types";
-import { BodyScanLauncher } from "./tools/BodyScanLauncher";
-
-const toolNames: Record<string, string> = {
-  "body-scan": "Body Scan",
-  "body-map": "Body Map",
-  "context-map": "Context Map",
-  "root-map": "Root Map",
-  "list-of-changes": "My List of Changes",
-  "response-map": "Response Map",
-};
+import { ToolView } from "./tools/ToolView";
 
 function Paragraphs({ text }: { text: string }) {
   return (
     <>
       {text.split("\n\n").map((p, i) => (
-        <p key={i} className="mt-3 leading-relaxed">
+        <p key={i} className="mt-3 leading-relaxed whitespace-pre-line">
           {p}
         </p>
       ))}
@@ -110,18 +101,7 @@ export function BlockView({ block }: { block: Block }) {
         </section>
       );
     case "tool":
-      if (block.tool === "body-scan") return <BodyScanLauncher />;
-      return (
-        <section className="rounded-2xl border-2 border-dashed border-teal p-5">
-          <p className="text-xs uppercase tracking-widest text-teal">
-            Interactive tool
-          </p>
-          <h3 className="mt-1 text-2xl">{toolNames[block.tool]}</h3>
-          <p className="mt-2 text-sm opacity-70">
-            This tool is built in the next step of the project.
-          </p>
-        </section>
-      );
+      return <ToolView tool={block.tool} inActivity />;
     case "reflection":
       return (
         <section>

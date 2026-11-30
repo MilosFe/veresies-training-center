@@ -1,31 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { bodyPoints } from "@/content/body-points";
 
 // The body outline from the Stress Reset document, with a clickable dot on
 // each point. Dots belonging to the same body area switch on and off together.
-// Positions are percentages of the image's width and height.
-// `added` marks a point the original image does not show, so it is drawn here.
-const dots: { area: string; x: number; y: number; added?: boolean }[] = [
-  { area: "Head", x: 49.5, y: 6.8 },
-  { area: "Jaw", x: 49.5, y: 11.6, added: true },
-  { area: "Throat", x: 49.5, y: 16.5 },
-  { area: "Shoulders", x: 31, y: 22 },
-  { area: "Shoulders", x: 68, y: 22 },
-  { area: "Chest", x: 49.5, y: 25.5 },
-  { area: "Arms", x: 25.5, y: 37 },
-  { area: "Arms", x: 73.5, y: 37 },
-  { area: "Arms", x: 21.5, y: 47.3 },
-  { area: "Arms", x: 77.5, y: 47.3 },
-  { area: "Stomach", x: 49.5, y: 36.5 },
-  { area: "Pelvis", x: 49.5, y: 47 },
-  { area: "Legs", x: 39, y: 60.5 },
-  { area: "Legs", x: 59.5, y: 60.5 },
-  { area: "Legs", x: 37, y: 72 },
-  { area: "Legs", x: 61.5, y: 72 },
-  { area: "Legs", x: 35, y: 89 },
-  { area: "Legs", x: 63.5, y: 89 },
-];
 
 export function BodyFigure({
   value,
@@ -53,7 +32,7 @@ export function BodyFigure({
         className="h-auto w-full select-none"
         draggable={false}
       />
-      {dots.map(({ area, x, y, added }, i) => {
+      {bodyPoints.map(({ area, x, y, added }, i) => {
         const on = value.includes(area);
         return (
           <button
