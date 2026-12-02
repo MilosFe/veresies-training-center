@@ -27,6 +27,7 @@ Then open http://localhost:3000.
 | `src/components/BlockView.tsx` | Renders one content block |
 | `src/components/tools/` | The seven interactive tools |
 | `src/components/training/` | Start, demo purchase, timed unlocking, progress |
+| `src/components/admin/` | Admin panel prototype at `/admin`: edits a browser-only copy of the content |
 | `src/lib/auth/demo-auth.ts` | Demo login: accounts and session in localStorage, passwords kept only as salted hashes |
 | `src/lib/user-data/` | Everything a user saves, per account, in localStorage for now |
 | `docs/assumptions.md` | Choices made where the spec still has open questions |
